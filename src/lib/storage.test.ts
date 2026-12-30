@@ -31,7 +31,7 @@ describe("migrate", () => {
     const sess = s("2026-10-20", "easy", { done: true });
     const v1 = { version: 1, sessions: [sess], settings: { targets: { easy: 3, spice: 1, strength: 2, mobility: 2, bonus: 0 } } };
     const out = migrate(JSON.parse(JSON.stringify(v1)));
-    expect(out.version).toBe(3);
+    expect(out.version).toBe(4);
     expect(out.sessions).toEqual([sess]);
     expect(out.settings).toEqual({
       targets: { easy: 3, spice: 1, strength: 2, mobility: 2, bonus: 0 },

@@ -58,6 +58,8 @@ function tidy(a: CustomActivity): CustomActivity {
   if (!out.legs) delete out.legs;
   if (!out.neck) delete out.neck;
   if (!out.paces?.length) delete out.paces;
+  if (!out.workout) delete out.workout;
+  if (!out.coaching) delete out.coaching;
   return out;
 }
 

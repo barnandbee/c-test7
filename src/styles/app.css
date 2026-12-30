@@ -252,15 +252,22 @@ button {
   line-height: 1.25;
   font-weight: 500;
 }
-.chip .tog::before {
+/* The circle: marks a session done */
+.chip .tick {
+  background: transparent;
+  border: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.chip .tick::before {
   content: "";
-  display: inline-block;
-  width: 10px;
-  height: 10px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  border: 2px solid var(--c);
-  margin-right: 6px;
-  vertical-align: -1px;
+  border: 3px solid var(--c);
 }
 .chip.done {
   background: var(--c);
@@ -270,7 +277,7 @@ button {
   text-decoration: line-through;
   text-decoration-thickness: 1px;
 }
-.chip.done .tog::before {
+.chip.done .tick::before {
   background: var(--on-c);
   border-color: var(--on-c);
 }
@@ -360,15 +367,15 @@ button {
   padding: 0 14px 14px;
   max-width: 68ch;
 }
-.item .body p {
+.item-body p {
   margin: 0 0 10px;
 }
-.item ol,
-.item ul {
+.item-body ol,
+.item-body ul {
   margin: 0 0 12px;
   padding-left: 1.3em;
 }
-.item li {
+.item-body li {
   margin-bottom: 4px;
 }
 .ex {

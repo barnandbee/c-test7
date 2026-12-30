@@ -1,7 +1,9 @@
 import { CATEGORIES, CATEGORY_ORDER } from "../data/categories";
 import type { AppData, Category, PaceSettings } from "../types";
+import { ZONE_ORDER } from "./paces";
+import { isCoaching, isWorkout } from "./workout";
 
-export const CURRENT_VERSION = 3;
+export const CURRENT_VERSION = 4;
 
 /**
  * Each entry upgrades data from version N to N + 1.
@@ -22,9 +24,9 @@ const MIGRATIONS: Record<number, (data: any) => any> = {
     version: 3,
     customActivities: (d.customActivities ?? []).map(({ pace, ...a }: any) => (pace ? { ...a, paces: [pace] } : a)),
   }),
+  // v4 lets custom activities carry a structured workout and coaching notes. Nothing to convert.
+  3: (d) => ({ ...d, version: 4 }),
 };
-
-const ZONES = ["race", "tempo", "long", "easy", "recovery"];
 
 export function defaultTargets(): Record<Category, number> {
   return Object.fromEntries(CATEGORY_ORDER.map((c) => [c, CATEGORIES[c].defaultTarget])) as Record<Category, number>;
@@ -96,9 +98,11 @@ function normalise(data: any): AppData {
         .filter((a: any) => a && typeof a.id === "string" && typeof a.title === "string" && CATEGORY_ORDER.includes(a.category))
         .map((a: any) => {
           const out = { ...a, custom: true, short: a.short || a.title, duration: a.duration ?? "", description: a.description ?? "" };
-          const paces = Array.isArray(a.paces) ? a.paces.filter((z: unknown) => ZONES.includes(z as string)) : [];
+          const paces = Array.isArray(a.paces) ? a.paces.filter((z: unknown) => (ZONE_ORDER as unknown[]).includes(z)) : [];
           if (paces.length) out.paces = paces;
           else delete out.paces;
+          if (!isWorkout(a.workout)) delete out.workout;
+          if (!isCoaching(a.coaching)) delete out.coaching;
           return out;
         })
     : [];

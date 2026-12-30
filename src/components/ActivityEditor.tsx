@@ -1,5 +1,6 @@
 import { useState } from "preact/hooks";
 import { CATEGORIES, CATEGORY_ORDER } from "../data/categories";
+import { workoutText } from "../lib/workout";
 import { ZONE_LABELS, ZONE_ORDER } from "../lib/paces";
 import type { Category, CustomActivity, Exercise, Link, PaceZone } from "../types";
 import { Sheet } from "./Sheet";
@@ -39,6 +40,8 @@ export function ActivityEditor({ initial, isNew, onSave, onDelete, onClose }: Pr
       legs: a.category === "strength" ? a.legs : undefined,
       neck: a.category === "mobility" ? a.neck : undefined,
       paces: isRun ? a.paces : undefined,
+      workout: isRun ? a.workout : undefined,
+      coaching: isRun ? a.coaching : undefined,
       steps: steps.split("\n"),
       links,
       exercises,
@@ -97,6 +100,16 @@ export function ActivityEditor({ initial, isNew, onSave, onDelete, onClose }: Pr
                 <span>{ZONE_LABELS[z]}</span>
               </label>
             ))}
+          </fieldset>
+        )}
+        {isRun && a.workout && (
+          <fieldset class="group">
+            <legend>Structured workout</legend>
+            <pre class="wo-text">{workoutText(a.workout, null)}</pre>
+            <p class="muted small">Copied from the original with its coaching notes. The steps can’t be edited here yet.</p>
+            <button type="button" class="btn-plain" onClick={() => setA({ ...a, workout: undefined, coaching: undefined })}>
+              Remove workout and notes
+            </button>
           </fieldset>
         )}
         {a.category === "strength" && (

@@ -10,6 +10,7 @@ import { AboutDialog } from "./components/AboutDialog";
 import { AddSessionSheet } from "./components/AddSessionSheet";
 import { SessionSheet } from "./components/SessionSheet";
 import { ActivityEditor } from "./components/ActivityEditor";
+import { PlannedSheet } from "./components/PlannedSheet";
 import { CalendarSheet } from "./components/CalendarSheet";
 import { WeekView } from "./views/WeekView";
 import { LibraryView } from "./views/LibraryView";
@@ -22,6 +23,7 @@ type Modal =
   | { kind: "about" }
   | { kind: "add"; date: string }
   | { kind: "session"; id: string; justDone: boolean }
+  | { kind: "planned"; id: string }
   | { kind: "calendar"; id: string }
   | { kind: "edit"; activity: CustomActivity; isNew: boolean };
 
@@ -36,7 +38,7 @@ const TABS: [Route, string][] = [
 ];
 
 const SUBTITLES: Record<Route, string> = {
-  week: "Pick from the library, add to a day, tap to mark done.",
+  week: "Pick from the library, add to a day, tap to see the workout.",
   library: "Tap an activity for details. Star your favourites.",
   paces: "Your training paces, worked out from your 5km time.",
   stats: "Streaks, distance and progress over time.",
@@ -76,7 +78,14 @@ export function App() {
   };
 
   const modalSession =
-    modal?.kind === "session" || modal?.kind === "calendar" ? data.sessions.find((s) => s.id === modal.id) : undefined;
+    modal?.kind === "session" || modal?.kind === "planned" || modal?.kind === "calendar"
+      ? data.sessions.find((s) => s.id === modal.id)
+      : undefined;
+
+  const markDone = (id: string) => {
+    update((d) => setDone(d, id, true));
+    setModal({ kind: "session", id, justDone: true });
+  };
 
   return (
     <>
@@ -125,12 +134,13 @@ export function App() {
             onAddTo={(date) => setModal({ kind: "add", date })}
             onToggle={(s) => {
               if (s.done) {
-                setModal({ kind: "session", id: s.id, justDone: false });
-              } else {
-                update((d) => setDone(d, s.id, true));
-                setModal({ kind: "session", id: s.id, justDone: true });
-              }
+                update((d) => setDone(d, s.id, false));
+                toast.show(`${s.snapshot.short} marked not done`);
+              } else markDone(s.id);
             }}
+            onOpen={(s) =>
+              setModal(s.done ? { kind: "session", id: s.id, justDone: false } : { kind: "planned", id: s.id })
+            }
             onRemove={(s) => update((d) => removeSession(d, s.id))}
             onCalendar={(s) => setModal({ kind: "calendar", id: s.id })}
           />
@@ -177,6 +187,16 @@ export function App() {
             addToDate(a, modal.date);
             setModal(null);
           }}
+          onClose={() => setModal(null)}
+        />
+      )}
+      {modal?.kind === "planned" && modalSession && (
+        <PlannedSheet
+          data={data}
+          session={modalSession}
+          activity={findActivity(data, modalSession.activityId)}
+          onDone={() => markDone(modalSession.id)}
+          onCalendar={() => setModal({ kind: "calendar", id: modalSession.id })}
           onClose={() => setModal(null)}
         />
       )}

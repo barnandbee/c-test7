@@ -7,7 +7,9 @@ interface Props {
   sessions: Session[];
   monday: string;
   onAddTo: (date: string) => void;
+  /** Mark done or undo. */
   onToggle: (s: Session) => void;
+  onOpen: (s: Session) => void;
   onRemove: (s: Session) => void;
   onCalendar: (s: Session) => void;
 }
@@ -32,7 +34,7 @@ export function logSummary(s: Session): string {
   return bits.join(" · ");
 }
 
-export function Diary({ sessions, monday, onAddTo, onToggle, onRemove, onCalendar }: Props) {
+export function Diary({ sessions, monday, onAddTo, onToggle, onOpen, onRemove, onCalendar }: Props) {
   const todayIso = today();
   const warnDates = legsBeforeSpiceDates(sessions);
   return (
@@ -53,7 +55,8 @@ export function Diary({ sessions, monday, onAddTo, onToggle, onRemove, onCalenda
                   const summary = s.done ? logSummary(s) : "";
                   return (
                     <div class={`chip${s.done ? " done" : ""}`} key={s.id} style={{ "--c": `var(--${s.snapshot.category})` }}>
-                      <button type="button" class="tog" aria-pressed={s.done} title={s.snapshot.title} onClick={() => onToggle(s)}>
+                      <button type="button" class="tick" aria-pressed={s.done} aria-label={`${s.snapshot.short} done`} onClick={() => onToggle(s)} />
+                      <button type="button" class="tog" title={s.snapshot.title} onClick={() => onOpen(s)}>
                         {s.snapshot.short}
                         {summary && <small>{summary}</small>}
                       </button>

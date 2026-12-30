@@ -9,6 +9,9 @@
 //   from your 5km time: race | tempo | long | easy | recovery. Put the main effort
 //   first; it also shows on the closed card. On spice runs, easy is shown as the
 //   warm-up and cool-down pace.
+// - `workout` is the structured version of a run: steps, or { repeat, steps }.
+//   Each step has one length (`sec`, `km` or `until`) and a `pace` or an `effort`.
+// - `coaching` says why the session is there, how it should feel and what to eat.
 
 import type { Activity } from "../types";
 
@@ -16,6 +19,11 @@ export const LIBRARY: Activity[] = [
   // ---------- Easy runs ----------
   {
     id: "easy-5k", category: "easy", title: "Easy 5km", short: "Easy 5km", duration: "30–35 min", paces: ["easy"],
+    workout: [{ kind: "run", km: 5, pace: "easy" }],
+    coaching: {
+      why: "Easy running builds your aerobic base, which is what carries you through the second half of a 10km. It also leaves you fresh for harder days.",
+      feel: "About 3–4 out of 10. You can talk in full sentences. If you can’t, slow down, whatever your watch says.",
+    },
     description: "Your normal 5km at a pace where you could talk in full sentences.",
     steps: [
       "Start slower than feels natural for the first kilometre.",
@@ -25,6 +33,18 @@ export const LIBRARY: Activity[] = [
   },
   {
     id: "easy-strides", category: "easy", title: "Easy 5km + strides", short: "5km + strides", duration: "35–40 min", paces: ["easy"],
+    workout: [
+      { kind: "run", km: 5, pace: "easy" },
+      { kind: "recover", sec: 120, effort: "Walk and settle your breathing", walk: true },
+      { repeat: 4, steps: [
+        { kind: "run", sec: 25, effort: "Build smoothly to 80–90%, then ease off" },
+        { kind: "recover", sec: 75, effort: "Walk until you’ve recovered", walk: true },
+      ] },
+    ],
+    coaching: {
+      why: "Strides practise quick, relaxed running without the tiredness of a hard session.",
+      feel: "The 5km is easy. The strides are fast but smooth, about 7–8 out of 10, and never a sprint.",
+    },
     description: "An easy run with a few short, quick bursts at the end. They help with form and speed without being tiring.",
     steps: [
       "Run your easy 5km.",
@@ -40,6 +60,11 @@ export const LIBRARY: Activity[] = [
   },
   {
     id: "easy-recovery", category: "easy", title: "Recovery run", short: "Recovery 3–4km", duration: "20–25 min", paces: ["recovery"],
+    workout: [{ kind: "run", km: 3.5, pace: "recovery" }],
+    coaching: {
+      why: "Gentle running loosens your legs after a hard day. The benefit comes from keeping it short and slow.",
+      feel: "About 2–3 out of 10. It should feel almost too slow. If your legs are sore rather than stiff, rest instead.",
+    },
     description: "3–4km, slower than your normal easy pace. Use this after a long run, a hard session or a poor night’s sleep.",
     steps: [
       "Keep it genuinely slow, even if it feels too easy.",
@@ -50,6 +75,18 @@ export const LIBRARY: Activity[] = [
   // ---------- Spice runs ----------
   {
     id: "spice-runrecover", category: "spice", title: "Run / recover intervals", short: "Intervals", duration: "35–45 min", paces: ["tempo", "race", "easy"],
+    workout: [
+      { kind: "warmup", sec: 480, pace: "easy" },
+      { repeat: 8, steps: [
+        { kind: "run", sec: 120, pace: "tempo" },
+        { kind: "recover", sec: 60, effort: "Easy jog" },
+      ] },
+      { kind: "cooldown", sec: 480, pace: "easy" },
+    ],
+    coaching: {
+      why: "Short bursts with short recoveries get you used to working harder without one long, tiring effort.",
+      feel: "The faster parts are about 7 out of 10. You should finish the last one feeling you could do one more.",
+    },
     description: "A simple time-based session from Canadian Running, with three levels. Start with the middle one.",
     steps: [
       "Warm up with 5–10 min of easy running.",
@@ -63,6 +100,18 @@ export const LIBRARY: Activity[] = [
   },
   {
     id: "spice-km", category: "spice", title: "Kilometre repeats", short: "Km repeats", duration: "40–45 min", paces: ["race", "easy"],
+    workout: [
+      { kind: "warmup", sec: 600, pace: "easy" },
+      { repeat: 3, steps: [
+        { kind: "run", km: 1, pace: "race" },
+        { kind: "recover", sec: 120, effort: "Walk or jog" },
+      ] },
+      { kind: "cooldown", sec: 600, pace: "easy" },
+    ],
+    coaching: {
+      why: "Running at 5km pace in 1km pieces raises your top-end fitness and teaches you what that pace feels like.",
+      feel: "About 8 out of 10. Aim for even repeats. If the last is much slower, the first was too fast.",
+    },
     description: "A classic 5km-focused session. It’s hard but short.",
     steps: [
       "Warm up with 10 min of easy running.",
@@ -75,6 +124,15 @@ export const LIBRARY: Activity[] = [
   },
   {
     id: "spice-fartlek", category: "spice", title: "Landmark fartlek", short: "Fartlek", duration: "30–35 min", paces: ["race", "easy"],
+    workout: [
+      { kind: "warmup", sec: 420, pace: "easy" },
+      { kind: "run", sec: 1200, effort: "Speed play: faster to a landmark, then jog until your breathing settles" },
+      { kind: "cooldown", sec: 300, pace: "easy" },
+    ],
+    coaching: {
+      why: "It mixes speeds without any pressure on pace, so it suits hilly routes, windy days or a week when you’re tired.",
+      feel: "The bursts are 7–8 out of 10 and the jogs properly easy. Ignore your watch.",
+    },
     description: "“Speed play”: unstructured faster bursts using things you pass. There’s no timing or pacing to worry about.",
     steps: [
       "Run steadily for 5–10 min to warm up.",
@@ -90,6 +148,23 @@ export const LIBRARY: Activity[] = [
   },
   {
     id: "spice-hills-intro", category: "spice", title: "Intro hills (Jeff Galloway)", short: "Intro hills", duration: "30 min", paces: ["easy"],
+    workout: [
+      { kind: "warmup", sec: 600, pace: "easy" },
+      { kind: "recover", sec: 120, effort: "Walk", walk: true },
+      { repeat: 2, steps: [
+        { kind: "run", sec: 5, effort: "Easy effort uphill" },
+        { kind: "recover", until: "Back at the bottom", effort: "Walk down", walk: true },
+        { kind: "run", sec: 7, effort: "Easy effort uphill" },
+        { kind: "recover", until: "Back at the bottom", effort: "Walk down", walk: true },
+        { kind: "run", sec: 10, effort: "Easy effort uphill" },
+        { kind: "recover", until: "Back at the bottom", effort: "Walk down", walk: true },
+      ] },
+      { kind: "cooldown", sec: 600, pace: "easy" },
+    ],
+    coaching: {
+      why: "Hills strengthen your calves and glutes. Starting with very short climbs lets your tendons adapt first.",
+      feel: "Easy. The climbs are over before they feel hard, and that’s the point for a first hill session.",
+    },
     description: "A gentle first hill session from Runner’s World that builds up very gradually.",
     steps: [
       "Jog for 10 min, then walk for 2 min.",
@@ -106,6 +181,18 @@ export const LIBRARY: Activity[] = [
   },
   {
     id: "spice-hills-30", category: "spice", title: "Hill repeats: 6–8 × 30 sec", short: "Hill repeats", duration: "35 min", paces: ["easy"],
+    workout: [
+      { kind: "warmup", sec: 600, pace: "easy" },
+      { repeat: 6, steps: [
+        { kind: "run", sec: 30, effort: "Hard uphill, about 9 out of 10" },
+        { kind: "recover", until: "Back at the bottom", effort: "Very slow jog down" },
+      ] },
+      { kind: "cooldown", sec: 600, pace: "easy" },
+    ],
+    coaching: {
+      why: "Short, steep efforts build power and good form with less pounding than sprinting on the flat.",
+      feel: "About 9 out of 10 for 30 seconds. Go by effort, because pace means nothing on a hill. Stop if your form falls apart.",
+    },
     description: "The step up from intro hills. Use a moderately steep hill rather than the steepest one around.",
     steps: [
       "Warm up with 10 min of easy running.",
@@ -118,6 +205,18 @@ export const LIBRARY: Activity[] = [
   },
   {
     id: "spice-tempo-5s", category: "spice", title: "Tempo intervals: 4 × 5 min", short: "Tempo 4×5", duration: "40 min", paces: ["tempo", "easy"],
+    workout: [
+      { kind: "warmup", sec: 300, pace: "easy" },
+      { repeat: 4, steps: [
+        { kind: "run", sec: 300, pace: "tempo" },
+        { kind: "recover", sec: 120, effort: "Easy jog" },
+      ] },
+      { kind: "cooldown", sec: 300, pace: "easy" },
+    ],
+    coaching: {
+      why: "Tempo running helps you hold a strong pace for longer. That’s the main thing standing between a good 5km and a good 10km.",
+      feel: "About 7 out of 10: comfortably hard, a few words at a time. The first block should feel slightly too easy.",
+    },
     description: "Tempo running broken into chunks. This is the best first tempo session.",
     steps: [
       "Run easy for 5 min.",
@@ -130,6 +229,15 @@ export const LIBRARY: Activity[] = [
   },
   {
     id: "spice-tempo-classic", category: "spice", title: "Classic tempo run", short: "Tempo 20", duration: "40–50 min", paces: ["tempo", "easy"],
+    workout: [
+      { kind: "warmup", sec: 600, pace: "easy" },
+      { kind: "run", sec: 1200, pace: "tempo" },
+      { kind: "cooldown", sec: 600, pace: "easy" },
+    ],
+    coaching: {
+      why: "One unbroken block builds the focus and endurance you need for the middle of a 10km.",
+      feel: "About 7 out of 10, steady throughout. If you’re gasping, ease off by 5–10 seconds per km and keep going.",
+    },
     description: "One continuous block at tempo effort. If 20 minutes feels like too much at first, start with 15.",
     steps: [
       "Run easy for 10 min.",
@@ -141,6 +249,12 @@ export const LIBRARY: Activity[] = [
   },
   {
     id: "spice-long", category: "spice", title: "Long run: 10–12km", short: "Long run", duration: "65–80 min", paces: ["long"],
+    workout: [{ kind: "run", km: 10, pace: "long" }],
+    coaching: {
+      why: "Time on your feet builds the endurance that makes every shorter run easier.",
+      feel: "About 4 out of 10. You can chat throughout. The last 2km should feel tired, but not hard.",
+      fuel: "Have a small, bland snack an hour or two before. Under about 75 minutes you don’t need gels. Take water if it’s warm, and eat a proper meal within a couple of hours of finishing.",
+    },
     description: "Your one or two monthly long runs. In a long-run week, it counts as your spice run.",
     steps: [
       "Run slower than your 5km pace (Runner’s World suggests 45 sec to 1:30 per km slower). You should still be able to chat.",

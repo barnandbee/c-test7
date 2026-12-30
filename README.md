@@ -68,6 +68,25 @@ Each activity looks like this:
 }
 ```
 
+Runs can also have a structured `workout` and `coaching` notes:
+
+```ts
+workout: [
+  { kind: "warmup", sec: 600, pace: "easy" },
+  { repeat: 3, steps: [
+    { kind: "run", km: 1, pace: "race" },
+    { kind: "recover", sec: 120, effort: "Walk or jog" },
+  ] },
+  { kind: "cooldown", sec: 600, pace: "easy" },
+],
+coaching: { why: "…", feel: "…", fuel: "…" },   // fuel is optional
+```
+
+- `kind` is `warmup`, `run`, `recover` or `cooldown`.
+- Each step has exactly one length: `sec`, `km`, or `until` for an open step such as "Back at the bottom".
+- Each step has a `pace` (one of yours, as above) or an `effort` in words. Add `walk: true` to walking steps so the estimates are right.
+- The total time and distance are estimates worked out from your paces.
+
 - To add an activity, copy an existing one, give it a new `id`, and edit the text.
 - To remove an activity, delete it. Past sessions keep their own copy of the title and category, so your history isn't affected.
 - Don't reuse an old `id` for a different activity.

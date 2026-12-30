@@ -3,6 +3,36 @@ export type Category = "easy" | "spice" | "strength" | "mobility" | "bonus";
 /** Which of your training paces a run activity uses. */
 export type PaceZone = "easy" | "recovery" | "long" | "tempo" | "race";
 
+/**
+ * One step of a structured workout. Its length is exactly one of `sec`, `km`
+ * or `until` (open-ended: press lap when you get there).
+ */
+export interface WorkoutStep {
+  kind: "warmup" | "run" | "recover" | "cooldown";
+  sec?: number;
+  km?: number;
+  until?: string;
+  /** Run at one of your paces, worked out from your 5km time… */
+  pace?: PaceZone;
+  /** …or by feel, e.g. "Hard, about 9 out of 10". */
+  effort?: string;
+  walk?: boolean;
+}
+
+export interface WorkoutRepeat {
+  repeat: number;
+  steps: WorkoutStep[];
+}
+
+export type WorkoutPart = WorkoutStep | WorkoutRepeat;
+
+/** Coaching notes for a session. */
+export interface Coaching {
+  why: string;
+  feel: string;
+  fuel?: string;
+}
+
 export interface Link {
   label: string;
   url: string;
@@ -33,6 +63,9 @@ export interface Activity {
   neck?: boolean;
   /** Which of your paces to show on the card, e.g. ["tempo", "easy"]. */
   paces?: PaceZone[];
+  /** Structured steps for a run, in order. */
+  workout?: WorkoutPart[];
+  coaching?: Coaching;
 }
 
 /** An activity you created. Deleted ones are kept (hidden) so past sessions still resolve. */

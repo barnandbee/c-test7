@@ -1,5 +1,6 @@
 import { useState } from "preact/hooks";
 import { buildIcs, icsFileName, minutesFromDuration } from "../lib/ics";
+import { estimateWorkout, workoutText } from "../lib/workout";
 import { computePaces, paceLines } from "../lib/paces";
 import { DAY_NAMES, formatShort, fromIso } from "../lib/dates";
 import { download } from "../download";
@@ -19,7 +20,10 @@ function describe(data: AppData, activity: Activity | undefined): string {
   if (!activity) return "";
   const parts: string[] = [];
   const paces = computePaces(data.settings.paces);
-  if (paces && activity.paces?.length) {
+  if (activity.workout) {
+    parts.push(workoutText(activity.workout, paces));
+    if (activity.coaching) parts.push(`How it should feel: ${activity.coaching.feel}`);
+  } else if (paces && activity.paces?.length) {
     parts.push(paceLines(paces, activity.paces, activity.category === "spice").map((l) => `${l.label}: ${l.value}`).join("\n"));
   }
   if (activity.description) parts.push(activity.description);
@@ -32,7 +36,10 @@ function describe(data: AppData, activity: Activity | undefined): string {
 export function CalendarSheet({ data, session, activity, onClose, toast }: Props) {
   const [allDay, setAllDay] = useState(false);
   const [time, setTime] = useState("07:00");
-  const [minutes, setMinutes] = useState(String(minutesFromDuration(activity?.duration ?? "")));
+  const [minutes, setMinutes] = useState(() => {
+    const estimate = activity?.workout && estimateWorkout(activity.workout, computePaces(data.settings.paces));
+    return String(estimate ? estimate.minutes : minutesFromDuration(activity?.duration ?? ""));
+  });
   const day = DAY_NAMES[(fromIso(session.date).getDay() + 6) % 7];
 
   const save = (e: Event) => {

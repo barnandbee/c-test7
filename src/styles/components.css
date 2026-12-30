@@ -29,6 +29,7 @@
   --focus: var(--band-accent);
 }
 .tabs a {
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -37,9 +38,9 @@
   text-decoration: none;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 0.9rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   opacity: 0.8;
 }
 .tabs a[aria-current="page"] {
@@ -323,7 +324,6 @@ fieldset.group > .btn-plain {
   font-size: 0.75rem;
   text-decoration: none;
   opacity: 0.9;
-  margin-left: 16px;
 }
 .add-day {
   margin-top: 8px;
@@ -495,6 +495,9 @@ fieldset.group > .btn-plain {
 /* Settings */
 section + section {
   margin-top: 32px;
+}
+.diary .day {
+  margin-top: 0;
 }
 .targets {
   background: var(--surface);
@@ -720,9 +723,7 @@ section + section {
 .chart-table summary {
   cursor: pointer;
   font-weight: 600;
-  min-height: 40px;
-  display: flex;
-  align-items: center;
+  padding: 9px 0;
 }
 .chart-table table {
   width: 100%;
@@ -907,4 +908,114 @@ section + section {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Structured workouts */
+.workout {
+  margin: 0 0 14px;
+}
+.item-body .wo-total {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.wo-profile {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 44px;
+  margin-bottom: 10px;
+}
+.wo-profile span {
+  flex-basis: 0;
+  min-width: 2px;
+  background: var(--c);
+  border-radius: 3px 3px 0 0;
+}
+.wo-profile .l1 {
+  height: 25%;
+  opacity: 0.45;
+}
+.wo-profile .l2 {
+  height: 45%;
+  opacity: 0.7;
+}
+.wo-profile .l3 {
+  height: 75%;
+}
+.wo-profile .l4 {
+  height: 100%;
+}
+.item-body .wo-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.item-body .wo-step {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  margin: 0 0 4px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-radius: 8px;
+  border-left: 4px solid var(--line);
+}
+.item-body .wo-step.run {
+  border-left-color: var(--c);
+}
+.wo-target {
+  font-variant-numeric: tabular-nums;
+}
+.item-body .wo-repeat {
+  margin: 0 0 4px;
+  padding: 8px 8px 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.wo-times {
+  display: block;
+  font-weight: 600;
+  margin: 0 0 6px 4px;
+}
+.wo-text {
+  margin: 0;
+  white-space: pre-wrap;
+  font: inherit;
+}
+.coaching {
+  margin: 0 0 14px;
+}
+.coaching dt {
+  font-weight: 600;
+}
+.coaching dd {
+  margin: 0 0 8px;
+}
+.more-steps {
+  margin-bottom: 12px;
+}
+.more-steps summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 9px 0;
+}
+
+/* Seven narrow columns: name on its own line, buttons underneath */
+@media (min-width: 761px) {
+  .chip {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .chip .tog {
+    order: -1;
+    flex: 1 0 100%;
+  }
+  .chip .tick,
+  .chip .rm,
+  .chip .rm.cal {
+    min-width: 32px;
+    min-height: 40px;
+    padding: 0;
+  }
 }

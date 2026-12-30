@@ -1,8 +1,8 @@
 import { useState } from "preact/hooks";
-import { exerciseVideoUrl } from "../lib/activities";
 import { DAY_NAMES } from "../lib/dates";
 import { paceLines, type Paces } from "../lib/paces";
 import type { Activity } from "../types";
+import { ActivityDetails } from "./ActivityDetails";
 
 interface Props {
   activity: Activity;
@@ -44,49 +44,8 @@ export function ActivityCard({ activity: a, favourite, paces, onToggleFavourite,
           {favourite ? "★" : "☆"}
         </button>
       </div>
-      <div class="body" id={bodyId} hidden={!open}>
-        {lines.length > 0 && (
-          <dl class="pace-lines">
-            {lines.map((l) => (
-              <div key={l.zone}>
-                <dt>{l.label}</dt>
-                <dd>{l.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        {!paces && (a.paces?.length ?? 0) > 0 && (
-          <p class="muted small">
-            Add your 5km time on the <a href="#/paces">Paces</a> tab to see your paces for this run.
-          </p>
-        )}
-        {a.description && <p>{a.description}</p>}
-        {a.steps && a.steps.length > 0 && (
-          <ol>
-            {a.steps.map((s, i) => (
-              <li key={i}>{s}</li>
-            ))}
-          </ol>
-        )}
-        {a.exercises?.map((e, i) => (
-          <div class="ex" key={i}>
-            <b>{e.name}</b>
-            {e.dose && <span class="dose">{e.dose}</span>}
-            {e.howTo && <p>{e.howTo}</p>}
-            <a href={exerciseVideoUrl(e.name)} target="_blank" rel="noopener">
-              Watch how to do a {e.name.toLowerCase()}
-            </a>
-          </div>
-        ))}
-        {a.links && a.links.length > 0 && (
-          <div class="links">
-            {a.links.map((l, i) => (
-              <a key={i} href={l.url} target="_blank" rel="noopener">
-                {l.label}
-              </a>
-            ))}
-          </div>
-        )}
+      <div class="body item-body" id={bodyId} hidden={!open}>
+        <ActivityDetails activity={a} paces={paces} />
         <div class="addrow">
           <span>Add to</span>
           {DAY_NAMES.map((d, i) => (
