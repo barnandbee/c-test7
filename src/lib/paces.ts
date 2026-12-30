@@ -35,6 +35,8 @@ export function riegel(time: number, fromKm: number, toKm: number): number {
 export interface Paces {
   /** 5km race pace, seconds per km. */
   race: number;
+  /** Your plan's goal pace, or your 10km pace without a plan. */
+  goal: number;
   /** 10km race pace, seconds per km. */
   tenK: number;
   tenKTime: number;
@@ -61,7 +63,7 @@ const scale = (pace: number, [a, b]: [number, number]): [number, number] => [Mat
 const plus = (pace: number, [a, b]: [number, number]): [number, number] => [Math.round(pace + a), Math.round(pace + b)];
 
 /** Training paces from your 5km time, or null if no 5km time is set. */
-export function computePaces(p: PaceSettings): Paces | null {
+export function computePaces(p: PaceSettings, goal?: { sec: number; km: number }): Paces | null {
   if (!p.fiveK) return null;
   const exact = p.fiveK / 5;
   const tenKTime = p.tenK ?? Math.round(riegel(p.fiveK, 5, 10));
@@ -69,6 +71,7 @@ export function computePaces(p: PaceSettings): Paces | null {
   const tempoPerKm = TEMPO_SECONDS_PER_MILE.map((s) => s / KM_PER_MILE) as [number, number];
   return {
     race: Math.round(exact),
+    goal: Math.round(goal ? goal.sec / goal.km : tenKTime / 10),
     tenK: Math.round(tenKTime / 10),
     tenKTime,
     tenKPredicted: !p.tenK,
@@ -82,10 +85,11 @@ export function computePaces(p: PaceSettings): Paces | null {
 }
 
 /** Display order: the main effort first, warm-up paces last. */
-export const ZONE_ORDER: PaceZone[] = ["race", "tempo", "long", "easy", "recovery"];
+export const ZONE_ORDER: PaceZone[] = ["race", "goal", "tempo", "long", "easy", "recovery"];
 
 export const ZONE_LABELS: Record<PaceZone, string> = {
   race: "5km race pace",
+  goal: "Goal pace",
   tempo: "Tempo pace",
   long: "Long run pace",
   easy: "Easy pace",
@@ -94,7 +98,7 @@ export const ZONE_LABELS: Record<PaceZone, string> = {
 
 /** Short pace text for a zone, e.g. "5:41–6:00 /km" or "4:33 /km". */
 export function zoneValue(paces: Paces, zone: PaceZone): string {
-  if (zone === "race") return `${formatTime(paces.race)} /km`;
+  if (zone === "race" || zone === "goal") return `${formatTime(paces[zone])} /km`;
   return `${formatRange(paces[zone])} /km`;
 }
 
@@ -112,7 +116,7 @@ export interface PaceLine {
  */
 export function paceLines(paces: Paces, zones: PaceZone[], hardSession = false): PaceLine[] {
   const unique = zones.filter((z, i) => ZONE_ORDER.includes(z) && zones.indexOf(z) === i);
-  const hasHarder = hardSession || unique.some((z) => z === "race" || z === "tempo");
+  const hasHarder = hardSession || unique.some((z) => z === "race" || z === "goal" || z === "tempo");
   const ordered = hasHarder ? [...unique.filter((z) => z !== "easy"), ...unique.filter((z) => z === "easy")] : unique;
   return ordered.map((zone) => ({
     zone,

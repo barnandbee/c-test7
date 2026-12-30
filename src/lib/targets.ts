@@ -24,7 +24,7 @@ export function weekSummary(
     const done = items.filter((s) => s.done).length;
     const target = targets[category];
     let note: string | undefined;
-    if (category === "spice" && items.length > 1) {
+    if (category === "spice" && items.length > Math.max(1, target)) {
       note = "One spice run a week is enough. Consider swapping one for an easy run.";
     }
     if (category === "mobility" && done >= 1 && !items.some((s) => s.done && s.snapshot.neck)) {

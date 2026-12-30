@@ -1,6 +1,7 @@
 import { CATEGORY_ORDER } from "../data/categories";
 import { LIBRARY } from "../data/library";
 import type { Activity, AppData, CustomActivity } from "../types";
+import { planActivity } from "./plan";
 import { newId } from "./sessions";
 
 const builtInById = new Map(LIBRARY.map((a) => [a.id, a]));
@@ -11,7 +12,7 @@ export function isBuiltIn(id: string): boolean {
 
 /** Look up an activity by id, including deleted custom ones (so past sessions still resolve). */
 export function findActivity(data: AppData, id: string): Activity | undefined {
-  return builtInById.get(id) ?? data.customActivities.find((a) => a.id === id);
+  return builtInById.get(id) ?? planActivity(id) ?? data.customActivities.find((a) => a.id === id);
 }
 
 /** Every activity that should appear in the library: built-in plus live custom ones. */

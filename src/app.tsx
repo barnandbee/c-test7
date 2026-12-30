@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "preact/hooks";
-import type { Activity, AppData, CustomActivity } from "./types";
+import type { Activity, AppData, CustomActivity, Session } from "./types";
 import { loadData, saveData } from "./lib/storage";
 import { addDays, DAY_NAMES, formatShort, fromIso, mondayOf, today } from "./lib/dates";
-import { addSession, removeSession, setDone } from "./lib/sessions";
+import { addSession, moveSession, removeSession, setDone, swapSession } from "./lib/sessions";
 import { deleteCustomActivity, findActivity, saveCustomActivity } from "./lib/activities";
 import { hrefFor, useRoute, type Route } from "./route";
 import { Toast, useToast } from "./components/Toast";
@@ -16,6 +16,7 @@ import { WeekView } from "./views/WeekView";
 import { LibraryView } from "./views/LibraryView";
 import { PacesView } from "./views/PacesView";
 import { SettingsView } from "./views/SettingsView";
+import { PlanView } from "./views/PlanView";
 import { StatsView } from "./views/StatsView";
 import { UpdateBanner } from "./components/UpdateBanner";
 
@@ -24,6 +25,7 @@ type Modal =
   | { kind: "add"; date: string }
   | { kind: "session"; id: string; justDone: boolean }
   | { kind: "planned"; id: string }
+  | { kind: "swap"; id: string }
   | { kind: "calendar"; id: string }
   | { kind: "edit"; activity: CustomActivity; isNew: boolean };
 
@@ -39,6 +41,7 @@ const TABS: [Route, string][] = [
 
 const SUBTITLES: Record<Route, string> = {
   week: "Pick from the library, add to a day, tap to see the workout.",
+  plan: "Your training block, week by week.",
   library: "Tap an activity for details. Star your favourites.",
   paces: "Your training paces, worked out from your 5km time.",
   stats: "Streaks, distance and progress over time.",
@@ -78,7 +81,7 @@ export function App() {
   };
 
   const modalSession =
-    modal?.kind === "session" || modal?.kind === "planned" || modal?.kind === "calendar"
+    modal?.kind === "session" || modal?.kind === "planned" || modal?.kind === "swap" || modal?.kind === "calendar"
       ? data.sessions.find((s) => s.id === modal.id)
       : undefined;
 
@@ -86,6 +89,15 @@ export function App() {
     update((d) => setDone(d, id, true));
     setModal({ kind: "session", id, justDone: true });
   };
+
+  const remove = (s: Session) => {
+    // Plan sessions can't be added back from the library, so check first.
+    if (s.plan && !s.done && !confirm(`Skip ${s.snapshot.short}? It comes off your diary, and the week’s target stays the same.`)) return;
+    update((d) => removeSession(d, s.id));
+    setModal(null);
+  };
+
+  const showDate = (date: string) => `${DAY_NAMES[(fromIso(date).getDay() + 6) % 7]} ${formatShort(date)}`;
 
   return (
     <>
@@ -131,6 +143,7 @@ export function App() {
           <WeekView
             data={data}
             monday={monday}
+            update={update}
             onAddTo={(date) => setModal({ kind: "add", date })}
             onToggle={(s) => {
               if (s.done) {
@@ -141,8 +154,19 @@ export function App() {
             onOpen={(s) =>
               setModal(s.done ? { kind: "session", id: s.id, justDone: false } : { kind: "planned", id: s.id })
             }
-            onRemove={(s) => update((d) => removeSession(d, s.id))}
+            onRemove={remove}
             onCalendar={(s) => setModal({ kind: "calendar", id: s.id })}
+          />
+        )}
+        {route === "plan" && (
+          <PlanView
+            data={data}
+            update={update}
+            onOpenWeek={(m) => {
+              setMonday(m);
+              location.hash = hrefFor("week");
+            }}
+            toast={toast.show}
           />
         )}
         {route === "library" && (
@@ -172,7 +196,7 @@ export function App() {
 
       <nav class="tabs" aria-label="Sections">
         {TABS.map(([r, label]) => (
-          <a key={r} href={hrefFor(r)} aria-current={route === r ? "page" : undefined}>
+          <a key={r} href={hrefFor(r)} aria-current={route === r || (route === "plan" && r === "week") ? "page" : undefined}>
             {label}
           </a>
         ))}
@@ -197,6 +221,30 @@ export function App() {
           activity={findActivity(data, modalSession.activityId)}
           onDone={() => markDone(modalSession.id)}
           onCalendar={() => setModal({ kind: "calendar", id: modalSession.id })}
+          onMove={(date) => {
+            update((d) => moveSession(d, modalSession.id, date));
+            toast.show(`Moved to ${showDate(date)}`);
+            setModal(null);
+          }}
+          onSwap={() => setModal({ kind: "swap", id: modalSession.id })}
+          onRestore={(a) => {
+            update((d) => swapSession(d, modalSession.id, a));
+            toast.show(`${a.short} is back`);
+          }}
+          onRemove={() => remove(modalSession)}
+          onClose={() => setModal(null)}
+        />
+      )}
+      {modal?.kind === "swap" && modalSession && (
+        <AddSessionSheet
+          data={data}
+          date={modalSession.date}
+          swapping={modalSession}
+          onPick={(a) => {
+            update((d) => swapSession(d, modalSession.id, a));
+            toast.show(`Swapped for ${a.short}`);
+            setModal(null);
+          }}
           onClose={() => setModal(null)}
         />
       )}

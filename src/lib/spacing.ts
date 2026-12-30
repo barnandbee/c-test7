@@ -15,3 +15,17 @@ export function legsBeforeSpiceDates(sessions: Session[]): Set<string> {
   }
   return out;
 }
+
+export const HARD_NEXT_TO_LONG = "Hard run and long run on back-to-back days. Consider moving one.";
+
+/** Dates where a hard run and a long run fall on that day and the next, either way round. */
+export function hardNextToLongDates(sessions: Session[]): Set<string> {
+  const longs = new Set(sessions.filter((s) => s.snapshot.long).map((s) => s.date));
+  const out = new Set<string>();
+  for (const s of sessions) {
+    if (s.snapshot.category !== "spice" || s.snapshot.long) continue;
+    if (longs.has(addDays(s.date, 1))) out.add(s.date);
+    if (longs.has(addDays(s.date, -1))) out.add(addDays(s.date, -1));
+  }
+  return out;
+}

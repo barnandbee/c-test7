@@ -35,6 +35,7 @@ export function targetText(step: WorkoutStep, paces: Paces | null): string {
 /** Shown in place of a pace until a 5km time is set. */
 const ZONE_WORDS = {
   race: "5km race pace",
+  goal: "Goal pace",
   tempo: "Comfortably hard",
   long: "Relaxed, able to chat",
   easy: "Easy, able to talk",
@@ -47,7 +48,7 @@ const JOG_SEC_PER_KM = 420;
 const OPEN_STEP_SEC = 60;
 
 function estimatedPace(step: WorkoutStep, paces: Paces): number {
-  if (step.pace === "race") return paces.race;
+  if (step.pace === "race" || step.pace === "goal") return paces[step.pace];
   if (step.pace) return (paces[step.pace][0] + paces[step.pace][1]) / 2;
   if (step.walk) return WALK_SEC_PER_KM;
   return step.kind === "run" ? paces.tempo[1] : JOG_SEC_PER_KM;
@@ -84,7 +85,7 @@ export interface ProfileBlock {
 export function workoutProfile(parts: WorkoutPart[]): ProfileBlock[] {
   return expandSteps(parts).map((step) => ({
     sec: step.sec ?? (step.km !== undefined ? step.km * 330 : OPEN_STEP_SEC),
-    level: step.kind === "recover" ? 1 : step.pace === "tempo" ? 3 : step.pace && step.pace !== "race" ? 2 : 4,
+    level: step.kind === "recover" ? 1 : step.pace === "tempo" ? 3 : step.pace && step.pace !== "race" && step.pace !== "goal" ? 2 : 4,
   }));
 }
 

@@ -1,7 +1,8 @@
 import { useState } from "preact/hooks";
 import { buildIcs, icsFileName, minutesFromDuration } from "../lib/ics";
 import { estimateWorkout, workoutText } from "../lib/workout";
-import { computePaces, paceLines } from "../lib/paces";
+import { paceLines } from "../lib/paces";
+import { pacesOn } from "../lib/plan";
 import { DAY_NAMES, formatShort, fromIso } from "../lib/dates";
 import { download } from "../download";
 import type { Activity, AppData, Session } from "../types";
@@ -16,10 +17,10 @@ interface Props {
 }
 
 /** The event notes: what to do, with your paces worked out for today. */
-function describe(data: AppData, activity: Activity | undefined): string {
+function describe(data: AppData, activity: Activity | undefined, date: string): string {
   if (!activity) return "";
   const parts: string[] = [];
-  const paces = computePaces(data.settings.paces);
+  const paces = pacesOn(data, date);
   if (activity.workout) {
     parts.push(workoutText(activity.workout, paces));
     if (activity.coaching) parts.push(`How it should feel: ${activity.coaching.feel}`);
@@ -37,7 +38,7 @@ export function CalendarSheet({ data, session, activity, onClose, toast }: Props
   const [allDay, setAllDay] = useState(false);
   const [time, setTime] = useState("07:00");
   const [minutes, setMinutes] = useState(() => {
-    const estimate = activity?.workout && estimateWorkout(activity.workout, computePaces(data.settings.paces));
+    const estimate = activity?.workout && estimateWorkout(activity.workout, pacesOn(data, session.date));
     return String(estimate ? estimate.minutes : minutesFromDuration(activity?.duration ?? ""));
   });
   const day = DAY_NAMES[(fromIso(session.date).getDay() + 6) % 7];
@@ -47,7 +48,7 @@ export function CalendarSheet({ data, session, activity, onClose, toast }: Props
     const ics = buildIcs({
       uid: `${session.id}@training-week`,
       title: session.snapshot.title,
-      description: describe(data, activity),
+      description: describe(data, activity, session.date),
       date: session.date,
       time: allDay || !/^\d{2}:\d{2}$/.test(time) ? undefined : time,
       durationMin: Math.max(5, Math.min(600, Number(minutes) || 30)),

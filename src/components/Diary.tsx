@@ -1,5 +1,5 @@
 import { DAY_NAMES, formatShort, today, weekDates } from "../lib/dates";
-import { LEGS_BEFORE_SPICE, legsBeforeSpiceDates } from "../lib/spacing";
+import { HARD_NEXT_TO_LONG, hardNextToLongDates, LEGS_BEFORE_SPICE, legsBeforeSpiceDates } from "../lib/spacing";
 import { formatTime } from "../lib/paces";
 import type { Session } from "../types";
 
@@ -37,6 +37,7 @@ export function logSummary(s: Session): string {
 export function Diary({ sessions, monday, onAddTo, onToggle, onOpen, onRemove, onCalendar }: Props) {
   const todayIso = today();
   const warnDates = legsBeforeSpiceDates(sessions);
+  const hardLongDates = hardNextToLongDates(sessions);
   return (
     <div class="diary">
       {weekDates(monday).map((date, i) => {
@@ -74,6 +75,7 @@ export function Diary({ sessions, monday, onAddTo, onToggle, onOpen, onRemove, o
               </div>
             )}
             {warnDates.has(date) && <div class="warn">{LEGS_BEFORE_SPICE}</div>}
+            {hardLongDates.has(date) && <div class="warn">{HARD_NEXT_TO_LONG}</div>}
             <button type="button" class="add-day" onClick={() => onAddTo(date)} aria-label={`Add a session to ${label}`}>
               + Add
             </button>

@@ -12,6 +12,7 @@ export function snapshotOf(a: Activity): Session["snapshot"] {
     short: a.short,
     category: a.category,
     ...(a.legs ? { legs: true } : {}),
+    ...(a.long ? { long: true } : {}),
     ...(a.neck ? { neck: true } : {}),
   };
 }
@@ -23,6 +24,18 @@ export function addSession(data: AppData, activity: Activity, date: string): App
 
 export function setDone(data: AppData, id: string, done: boolean): AppData {
   return { ...data, sessions: data.sessions.map((s) => (s.id === id ? { ...s, done } : s)) };
+}
+
+export function moveSession(data: AppData, id: string, date: string): AppData {
+  return { ...data, sessions: data.sessions.map((s) => (s.id === id ? { ...s, date } : s)) };
+}
+
+/** Swap what a session is, keeping its day. */
+export function swapSession(data: AppData, id: string, activity: Activity): AppData {
+  return {
+    ...data,
+    sessions: data.sessions.map((s) => (s.id === id ? { ...s, activityId: activity.id, snapshot: snapshotOf(activity) } : s)),
+  };
 }
 
 export function removeSession(data: AppData, id: string): AppData {

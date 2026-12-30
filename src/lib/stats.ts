@@ -2,6 +2,7 @@ import { CATEGORIES, CATEGORY_ORDER } from "../data/categories";
 import type { AppData, Category, Session } from "../types";
 import { addDays, fromIso, mondayOf, toIso } from "./dates";
 import { findActivity } from "./activities";
+import { baseActivityId, targetsForWeek } from "./plan";
 import { weekSummary, allTargetsMet } from "./targets";
 
 export interface WeekResult {
@@ -20,9 +21,8 @@ export function weekResults(data: AppData, today: string): WeekResult[] {
   const first = mondayOf(data.sessions.reduce((min, s) => (s.date < min ? s.date : min), data.sessions[0].date));
   const last = mondayOf(today);
   const out: WeekResult[] = [];
-  const targets = data.settings.targets;
   for (let monday = first; monday <= last; monday = addDays(monday, 7)) {
-    const summary = weekSummary(data.sessions, monday, targets);
+    const summary = weekSummary(data.sessions, monday, targetsForWeek(data, monday));
     const required = summary.filter((l) => !CATEGORIES[l.category].optional);
     const wanted = required.reduce((n, l) => n + l.target, 0);
     const got = required.reduce((n, l) => n + Math.min(l.done, l.target), 0);
@@ -134,12 +134,13 @@ export function countByActivity(data: AppData): ActivityCount[] {
   const map = new Map<string, ActivityCount>();
   for (const s of data.sessions) {
     if (!s.done) continue;
-    const hit = map.get(s.activityId);
+    const id = baseActivityId(s.activityId);
+    const hit = map.get(id);
     if (hit) hit.count++;
     else {
-      const a = findActivity(data, s.activityId);
-      map.set(s.activityId, {
-        activityId: s.activityId,
+      const a = findActivity(data, id);
+      map.set(id, {
+        activityId: id,
         title: a?.title ?? s.snapshot.title,
         category: a?.category ?? s.snapshot.category,
         count: 1,

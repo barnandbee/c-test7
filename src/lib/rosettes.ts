@@ -1,4 +1,5 @@
 import type { AppData, Category, Session } from "../types";
+import { baseActivityId } from "./plan";
 import { streaks, strengthProgress, totalKm, weekResults } from "./stats";
 
 /** What a rosette's colour is drawn from: a category, or the overall award colour. */
@@ -55,7 +56,7 @@ export function rosetteFacts(data: AppData, today: string): RosetteFacts {
     byCategory,
     titled: (word) => done.filter((s) => s.snapshot.title.toLowerCase().includes(word)).length,
     neckSessions: done.filter((s) => s.snapshot.neck).length,
-    distinctActivities: new Set(done.map((s) => s.activityId)).size,
+    distinctActivities: new Set(done.map((s) => baseActivityId(s.activityId))).size,
     exercisesProgressed: strengthProgress(data.sessions).filter((e) => {
       const weights = e.points.map((p) => p.weightKg).filter((w): w is number => w !== undefined);
       return weights.length > 1 && Math.max(...weights.slice(1)) > weights[0];

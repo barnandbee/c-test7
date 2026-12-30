@@ -13,9 +13,9 @@ Personal fitness "pick list" web app. Static site, no backend, single user. Host
 - `npm run build` – `tsc --noEmit` then `vite build` (run before every commit)
 
 ## Layout
-- `src/data/` – editable content: `library.ts` (built-in activities), `categories.ts` and `rosettes.ts` (awards). Keep content out of UI code.
-- `src/lib/` – pure, tested logic (dates, storage, migrations, targets, spacing, sessions/logs, activities/favourites, paces, workouts, stats, rosettes, calendar files (`ics.ts`), backup, number parsing, chart ticks). No DOM or Preact imports here, except `storage.ts`, which takes a `Storage` argument so tests can pass a fake.
-- `src/route.ts` – hash routing (`#/`, `#/library`, `#/paces`, `#/stats`, `#/settings`). No router library.
+- `src/data/` – editable content: `library.ts` (built-in activities), `categories.ts`, `plans.ts` (training plans) and `rosettes.ts` (awards). Keep content out of UI code.
+- `src/lib/` – pure, tested logic (dates, storage, migrations, targets, spacing, sessions/logs, activities/favourites, paces, workouts, plans, stats, rosettes, calendar files (`ics.ts`), backup, number parsing, chart ticks). No DOM or Preact imports here, except `storage.ts`, which takes a `Storage` argument so tests can pass a fake.
+- `src/route.ts` – hash routing (`#/`, `#/plan`, `#/library`, `#/paces`, `#/stats`, `#/settings`). No router library.
 - `src/views/` – one component per tab. `src/components/` – shared pieces. Modals use `Sheet` (native `<dialog>`); `app.tsx` owns which one is open.
 - State lives in `app.tsx` and changes through `update(fn)`, where `fn` is a pure `AppData → AppData` function from `src/lib/`.
 - `src/download.ts` – saves a text file (backups, calendar files). `src/components/UpdateBanner.tsx` registers the service worker.
@@ -29,6 +29,8 @@ Personal fitness "pick list" web app. Static site, no backend, single user. Host
 - Activity `id`s are permanent. Never rename one in `library.ts`. Custom activity ids start with `custom-`, and deleted ones are kept with `deleted: true` so past sessions still resolve.
 - Number inputs use `inputMode="decimal"` text fields parsed by `src/lib/numbers.ts` (accepts "5,2"), and times use `parseTime` (accepts "22:45" or "22.45"), because phone number pads may lack ":".
 - Runs carry a structured `workout` (steps and repeats, `src/lib/workout.ts`) and `coaching` notes. Show an activity with `ActivityDetails`, so the library and planned sessions stay the same. Paces in steps are zones, never fixed numbers.
+- Starting a plan writes real sessions for the whole block. A plan run's `activityId` is `<plan id>/<week>/<slot>`, resolved by `planActivity`; `session.plan` records where it came from and survives moves and swaps. Weekly targets come from `targetsForWeek(data, monday)`, never straight from Settings, and paces on a dated session from `pacesOn(data, date)` so goal pace is right.
+- Plan long runs are category `easy` with `long: true`. Both day layouts must give no spacing warnings; a test checks this.
 - Weekday runs must fit in 60 minutes; a test checks every library run except the long run.
 - On the Week tab, a session's circle marks it done or undoes it, and its name opens it. Don't make the name mark it done again.
 - Category colours come from CSS custom properties `--easy`, `--spice` and so on. Set `--c` on an element to theme it by category. Any new colour must meet WCAG AA in light and dark.

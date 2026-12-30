@@ -3,7 +3,7 @@ import type { AppData, Category, PaceSettings } from "../types";
 import { ZONE_ORDER } from "./paces";
 import { isCoaching, isWorkout } from "./workout";
 
-export const CURRENT_VERSION = 4;
+export const CURRENT_VERSION = 5;
 
 /**
  * Each entry upgrades data from version N to N + 1.
@@ -26,6 +26,8 @@ const MIGRATIONS: Record<number, (data: any) => any> = {
   }),
   // v4 lets custom activities carry a structured workout and coaching notes. Nothing to convert.
   3: (d) => ({ ...d, version: 4 }),
+  // v5 adds training plans.
+  4: (d) => ({ ...d, version: 5, plans: [] }),
 };
 
 export function defaultTargets(): Record<Category, number> {
@@ -37,6 +39,7 @@ export function emptyData(): AppData {
     version: CURRENT_VERSION,
     sessions: [],
     customActivities: [],
+    plans: [],
     settings: { targets: defaultTargets(), favourites: [], paces: {} },
   };
 }
@@ -72,6 +75,10 @@ function normalisePaces(p: any): PaceSettings {
   if (typeof p.updated === "string") out.updated = p.updated;
   return out;
 }
+
+const isDate = (d: unknown) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d);
+const isPlanRun = (r: any) =>
+  r && typeof r.id === "string" && typeof r.planId === "string" && isDate(r.start) && isNum(r.goalSec) && r.goalSec > 0 && (r.ended === undefined || isDate(r.ended));
 
 /** Fill in any missing fields with defaults so the rest of the app can trust the shape. */
 function normalise(data: any): AppData {
@@ -111,8 +118,13 @@ function normalise(data: any): AppData {
     : [];
   return {
     version: CURRENT_VERSION,
-    sessions: sessions.map((s: any) => ({ ...s, done: Boolean(s.done) })),
+    sessions: sessions.map(({ plan, ...s }: any) => ({
+      ...s,
+      done: Boolean(s.done),
+      ...(plan && typeof plan.run === "string" && isNum(plan.week) && typeof plan.slot === "string" ? { plan } : {}),
+    })),
     customActivities,
+    plans: Array.isArray(data.plans) ? data.plans.filter(isPlanRun) : [],
     settings: { targets, favourites, paces: normalisePaces(data.settings?.paces) },
   };
 }

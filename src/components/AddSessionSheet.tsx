@@ -1,12 +1,14 @@
 import { CATEGORIES } from "../data/categories";
 import { activitiesForPicker } from "../lib/activities";
 import { DAY_NAMES, formatShort, fromIso } from "../lib/dates";
-import type { Activity, AppData } from "../types";
+import type { Activity, AppData, Session } from "../types";
 import { Sheet } from "./Sheet";
 
 interface Props {
   data: AppData;
   date: string;
+  /** Swapping this out: offer activities of the same kind. */
+  swapping?: Session;
   onPick: (a: Activity) => void;
   onClose: () => void;
 }
@@ -29,11 +31,15 @@ function PickList({ items, onPick }: { items: Activity[]; onPick: (a: Activity) 
   );
 }
 
-export function AddSessionSheet({ data, date, onPick, onClose }: Props) {
-  const { favourites, others } = activitiesForPicker(data);
+export function AddSessionSheet({ data, date, swapping, onPick, onClose }: Props) {
+  const kind = (c: string) => (c === "spice" ? "easy" : c);
+  const suits = (a: Activity) => !swapping || (kind(a.category) === kind(swapping.snapshot.category) && a.id !== swapping.activityId);
+  const picker = activitiesForPicker(data);
+  const favourites = picker.favourites.filter(suits);
+  const others = picker.others.filter(suits);
   const day = DAY_NAMES[(fromIso(date).getDay() + 6) % 7];
   return (
-    <Sheet title={`Add to ${day} ${formatShort(date)}`} onClose={onClose}>
+    <Sheet title={swapping ? `Swap ${swapping.snapshot.short}` : `Add to ${day} ${formatShort(date)}`} onClose={onClose}>
       {favourites.length > 0 && (
         <>
           <h3 class="pick-title">★ Favourites</h3>

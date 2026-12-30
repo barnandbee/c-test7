@@ -248,7 +248,7 @@ export const LIBRARY: Activity[] = [
     links: [{ label: "Runner’s World SA: four fast tempo workouts", url: "https://www.runnersworld.co.za/training/four-fast-tempo-workouts-for-runners/" }],
   },
   {
-    id: "spice-long", category: "spice", title: "Long run: 10–12km", short: "Long run", duration: "65–80 min", paces: ["long"],
+    id: "spice-long", category: "spice", long: true, title: "Long run: 10–12km", short: "Long run", duration: "65–80 min", paces: ["long"],
     workout: [{ kind: "run", km: 10, pace: "long" }],
     coaching: {
       why: "Time on your feet builds the endurance that makes every shorter run easier.",

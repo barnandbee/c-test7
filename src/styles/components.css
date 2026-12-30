@@ -1019,3 +1019,99 @@ section + section {
     padding: 0;
   }
 }
+
+/* Training plan */
+.plan-card {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--band-accent);
+  border-radius: 12px;
+}
+.plan-card + section {
+  margin-top: 0;
+}
+.plan-card p {
+  margin: 0 0 6px;
+}
+p.plan-card {
+  margin: 0 0 16px;
+}
+.plan-card a {
+  font-weight: 600;
+}
+.plan-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 6px;
+}
+.plan-card-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.long-day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+.segmented button {
+  min-width: 56px;
+}
+.plan-weeks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.plan-weeks > li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 4px 14px;
+}
+.plan-weeks > li.current {
+  border: 2px solid var(--ink);
+}
+.plan-weeks summary {
+  cursor: pointer;
+  padding: 10px 0;
+}
+.pw-main {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: top;
+  max-width: calc(100% - 1.5em);
+}
+.pw-sessions {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.pw-sessions li {
+  padding: 4px 0 4px 10px;
+  margin-bottom: 4px;
+  border-left: 4px solid var(--c);
+}
+.pw-sessions li > .muted:first-child {
+  display: inline-block;
+  min-width: 2.6em;
+}
+.plan-weeks .btn-plain {
+  margin-bottom: 12px;
+}
+.change {
+  margin-top: 14px;
+}
+.move-date {
+  margin: 12px 0;
+}

@@ -9,7 +9,8 @@ interface Props {
 }
 
 export function Lanes({ sessions, monday, targets }: Props) {
-  const lanes = weekSummary(sessions, monday, targets);
+  // A plan week can have nothing in a category. No target and no sessions: no lane.
+  const lanes = weekSummary(sessions, monday, targets).filter((l) => l.target + l.done + l.planned > 0);
   return (
     <section class="track" aria-label="Weekly targets">
       {lanes.map((l) => {

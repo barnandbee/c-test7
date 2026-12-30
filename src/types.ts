@@ -1,7 +1,7 @@
 export type Category = "easy" | "spice" | "strength" | "mobility" | "bonus";
 
 /** Which of your training paces a run activity uses. */
-export type PaceZone = "easy" | "recovery" | "long" | "tempo" | "race";
+export type PaceZone = "easy" | "recovery" | "long" | "tempo" | "goal" | "race";
 
 /**
  * One step of a structured workout. Its length is exactly one of `sec`, `km`
@@ -59,6 +59,8 @@ export interface Activity {
   exercises?: Exercise[];
   /** Leg-heavy session: triggers the "day before a spice run" warning. */
   legs?: boolean;
+  /** The week's long run: warns if a hard run is the day before or after. */
+  long?: boolean;
   /** Counts as the weekly neck and shoulders mobility session. */
   neck?: boolean;
   /** Which of your paces to show on the card, e.g. ["tempo", "easy"]. */
@@ -80,6 +82,7 @@ export interface ActivitySnapshot {
   short: string;
   category: Category;
   legs?: boolean;
+  long?: boolean;
   neck?: boolean;
 }
 
@@ -108,6 +111,20 @@ export interface Session {
   done: boolean;
   snapshot: ActivitySnapshot;
   log?: SessionLog;
+  /** Where it came from, if a plan put it here. Kept if it's moved or swapped. */
+  plan?: { run: string; week: number; slot: string };
+}
+
+/** A plan you started. */
+export interface PlanRun {
+  id: string;
+  planId: string;
+  /** Monday of week 1. */
+  start: string;
+  /** Goal time for the plan's race, in seconds. */
+  goalSec: number;
+  /** Date it was stopped early. */
+  ended?: string;
 }
 
 /** Times in seconds. Ranges are seconds per km, [faster, slower]. */
@@ -130,5 +147,6 @@ export interface AppData {
   version: number;
   sessions: Session[];
   customActivities: CustomActivity[];
+  plans: PlanRun[];
   settings: Settings;
 }

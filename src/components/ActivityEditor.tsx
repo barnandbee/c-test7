@@ -94,7 +94,7 @@ export function ActivityEditor({ initial, isNew, onSave, onDelete, onClose }: Pr
           <fieldset class="group">
             <legend>Show my paces for (optional)</legend>
             <p class="muted small">The first one ticked shows on the closed card.</p>
-            {ZONE_ORDER.map((z) => (
+            {ZONE_ORDER.filter((z) => z !== "goal").map((z) => (
               <label class="check" key={z}>
                 <input type="checkbox" checked={a.paces?.includes(z) ?? false} onChange={(e) => togglePace(z, e.currentTarget.checked)} />
                 <span>{ZONE_LABELS[z]}</span>

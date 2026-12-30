@@ -94,6 +94,17 @@ coaching: { why: "…", feel: "…", fuel: "…" },   // fuel is optional
 
 You can also make your own activities in the app (Library → New activity, or Duplicate on any activity). Those are stored with your data, not in this file.
 
+## Training plans
+
+Open **Follow a training plan** at the top of the Week tab, choose a first week, a goal time and your usual long run day, and every session for the block goes into the diary. There's one plan so far: 10km in 12 weeks.
+
+- Move a session to another day, swap it for a library activity, or skip it: tap its name, then **Move, swap or skip**.
+- The **Sat / Sun** switch on the Week tab changes one week's long run day and rearranges the days around it. Once the week has started, it only swaps Saturday and Sunday.
+- During a plan, weekly targets and streaks use the plan's sessions. The targets in Settings apply to every other week.
+- Stopping a plan keeps finished and past sessions, removes unfinished ones from that day on, and takes you back to the pick list.
+
+Plans are defined in [`src/data/plans.ts`](src/data/plans.ts), and the day layouts in `src/lib/plan.ts`. Changing a workout there also changes it for anyone part-way through. Don't change a plan's `id`, or add or remove weeks, once it's in use.
+
 ## Paces
 
 The Paces tab works out your training paces from your current 5km time (from a recent race or your watch's race predictor). Update the time whenever it changes and every pace follows, including the paces shown on run cards in the library.
