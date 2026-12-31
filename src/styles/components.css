@@ -1115,3 +1115,10 @@ p.plan-card {
 .move-date {
   margin: 12px 0;
 }
+
+.send-watch {
+  margin-top: 0.75rem;
+}
+.send-watch p:empty {
+  display: none;
+}

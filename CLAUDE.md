@@ -30,6 +30,7 @@ Personal fitness "pick list" web app. Static site, no backend, single user. Host
 - Number inputs use `inputMode="decimal"` text fields parsed by `src/lib/numbers.ts` (accepts "5,2"), and times use `parseTime` (accepts "22:45" or "22.45"), because phone number pads may lack ":".
 - Runs carry a structured `workout` (steps and repeats, `src/lib/workout.ts`) and `coaching` notes. Show an activity with `ActivityDetails`, so the library and planned sessions stay the same. Paces in steps are zones, never fixed numbers.
 - Starting a plan writes real sessions for the whole block. A plan run's `activityId` is `<plan id>/<week>/<slot>`, resolved by `planActivity`; `session.plan` records where it came from and survives moves and swaps. Weekly targets come from `targetsForWeek(data, monday)`, never straight from Settings, and paces on a dated session from `pacesOn(data, date)` so goal pace is right.
+- `src/lib/intervals.ts` turns a run into Intervals.icu’s workout text, and `src/lib/intervals-client.ts` sends it straight from the browser (their API allows cross-origin requests). Digits in a step’s name would be read as a length or target, so names leave them out.
 - Plan long runs are category `easy` with `long: true`. Both day layouts must give no spacing warnings; a test checks this.
 - Weekday runs must fit in 60 minutes; a test checks every library run except the long run.
 - On the Week tab, a session's circle marks it done or undoes it, and its name opens it. Don't make the name mark it done again.
@@ -41,6 +42,7 @@ Personal fitness "pick list" web app. Static site, no backend, single user. Host
 - One JSON document in `localStorage` (`training-week:data`), shaped as `AppData` in `src/types.ts`.
 - **Changing the data shape:** bump `CURRENT_VERSION` in `src/lib/migrations.ts`, add a migration from the previous version, and add a test. Never edit an old migration. `normalise()` fills defaults for optional fields.
 - If stored data fails to load, the app must not save over it.
+- The Intervals.icu API key and the ids of sent runs live in their own `localStorage` entry (`training-week:intervals`), outside `AppData`, so the key never gets into a backup. Keep it that way.
 - The repo is public. Never commit personal data (race times, logs), exported backups, or names or identifying details in library text. Defaults in code must be empty.
 
 ## Offline (PWA)

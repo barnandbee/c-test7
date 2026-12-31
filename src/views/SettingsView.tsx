@@ -6,6 +6,7 @@ import { today } from "../lib/dates";
 import type { AppData } from "../types";
 import type { Update } from "../app";
 import { download } from "../download";
+import { WatchSettings } from "../components/WatchSettings";
 
 interface Props {
   data: AppData;
@@ -68,6 +69,8 @@ export function SettingsView({ data, update, onImport, toast, onAbout }: Props) 
         </div>
         <p class="muted small">Changes apply to every week, including past ones.</p>
       </section>
+
+      <WatchSettings toast={toast} />
 
       <section aria-labelledby="backup-title">
         <h2 id="backup-title">Back up and restore</h2>

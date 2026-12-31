@@ -45,7 +45,7 @@ const SUBTITLES: Record<Route, string> = {
   library: "Tap an activity for details. Star your favourites.",
   paces: "Your training paces, worked out from your 5km time.",
   stats: "Streaks, distance and progress over time.",
-  settings: "Weekly targets, backups and app details.",
+  settings: "Weekly targets, your watch, backups and app details.",
 };
 
 export function App() {

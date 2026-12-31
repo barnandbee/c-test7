@@ -6,7 +6,7 @@ Made by Bass Moultapps.
 
 Live at **https://barnandbee.github.io/c-test7/**
 
-Everything runs in the browser. There is no server and no account, and your data never leaves your device. It can be installed on your phone's home screen and works offline.
+Everything runs in the browser. There is no server and no account, and your data stays on your device unless you choose to send a run to your watch. It can be installed on your phone's home screen and works offline.
 
 ## Install on your phone
 
@@ -139,6 +139,18 @@ They're defined in [`src/data/rosettes.ts`](src/data/rosettes.ts). Each has a na
 ## Calendar
 
 On the Week tab, each planned session has a calendar button. Pick a start time and length (or all day) and it downloads a `.ics` calendar file. On an iPhone, tap the file to add it to Calendar. The event notes include the steps, exercises, links and your current paces for that run.
+
+## Garmin watch
+
+A planned run can be sent to a Garmin watch through [Intervals.icu](https://intervals.icu), which is free.
+
+1. In Intervals.icu, link Garmin Connect, tick **Upload planned workouts**, and set a threshold pace for running.
+2. Generate an API key under **Developer Settings** and paste it into **Settings → Garmin watch** in the app.
+3. Open a planned run on the Week tab and choose **Send to watch**.
+
+Intervals.icu passes runs on to Garmin Connect about a week ahead. If you change a run after sending it, send it again and the same calendar entry is updated. Moving or removing a run in the app doesn't change the copy already sent.
+
+The key is stored only in your browser and is left out of backups.
 
 ## Your data
 

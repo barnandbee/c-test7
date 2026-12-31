@@ -2,6 +2,7 @@ import { addDays, DAY_NAMES, formatShort, fromIso, mondayOf } from "../lib/dates
 import { originalActivity, pacesOn } from "../lib/plan";
 import type { Activity, AppData, Session } from "../types";
 import { ActivityDetails } from "./ActivityDetails";
+import { SendToWatch } from "./SendToWatch";
 import { Sheet } from "./Sheet";
 
 interface Props {
@@ -41,6 +42,7 @@ export function PlannedSheet({ data, session, activity, onDone, onCalendar, onMo
             Add to calendar
           </button>
         </div>
+        {activity?.workout && <SendToWatch session={session} activity={activity} paces={pacesOn(data, session.date)} onClose={onClose} />}
         <details class="more-steps change">
           <summary>Move, swap or skip</summary>
           <div class="addrow">
