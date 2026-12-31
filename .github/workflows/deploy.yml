@@ -9,8 +9,10 @@ on:
 permissions:
   contents: read
 
+# The event name keeps a pull request's check from cancelling a deploy: once a
+# pull request has merged, its run can carry main's ref.
 concurrency:
-  group: pages-${{ github.ref }}
+  group: pages-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
