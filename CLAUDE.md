@@ -50,8 +50,8 @@ Personal fitness "pick list" web app. Static site, no backend, single user. Host
 - If you add a new kind of static file, check it's covered by `workbox.globPatterns`.
 
 ## Roadmap (agreed December 2026)
-A Runna-style coach, one PR per phase: 1 structured workouts, 2 plans (12-week 10km block, movable days, plan or pick-list mode), 3 runs sent to a Garmin watch through Intervals.icu, 4 suggestions and race predictions (the user approves every change), 5 progressive strength, 6 5km and half marathon blocks. The start date, long-run day and equipment are the user’s settings, stored in the browser.
+A Runna-style coach, one release per phase: 1 structured workouts, 2 plans (12-week 10km block, movable days, plan or pick-list mode), 3 runs sent to a Garmin watch through Intervals.icu, 4 suggestions and race predictions (the user approves every change), 5 progressive strength, 6 5km and half marathon blocks. The start date, long-run day and equipment are the user’s settings, stored in the browser.
 
 ## Deploy
 - `.github/workflows/deploy.yml`: PRs build and test only. Pushes to `main` deploy to Pages.
-- Work happens on feature branches, which are merged into `main` by PR.
+- Work happens on a feature branch. When it is finished and the tests and build pass, fast-forward `main` to it and check the deploy. Don't open PRs or ask the user to merge them.
