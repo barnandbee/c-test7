@@ -8,6 +8,7 @@ import {
   findActivity,
   saveCustomActivity,
   toggleFavourite,
+  youtubeId,
 } from "./activities";
 import { emptyData } from "./migrations";
 import { LIBRARY } from "../data/library";
@@ -62,5 +63,31 @@ describe("custom activities", () => {
     expect(copy.short).toBe("");
     copy.exercises![0].name = "Changed";
     expect(src.exercises![0].name).toBe("Goblet squat");
+  });
+});
+
+describe("youtubeId", () => {
+  it("finds the video in the usual kinds of link", () => {
+    for (const url of [
+      "https://www.youtube.com/watch?v=JATx1R9lCMo",
+      "https://m.youtube.com/watch?t=30&v=JATx1R9lCMo",
+      "https://youtu.be/JATx1R9lCMo?si=abc",
+      "https://www.youtube.com/shorts/JATx1R9lCMo",
+      "https://www.youtube.com/embed/JATx1R9lCMo",
+    ]) {
+      expect(youtubeId(url), url).toBe("JATx1R9lCMo");
+    }
+  });
+
+  it("leaves other links alone", () => {
+    for (const url of [
+      "https://www.youtube.com/@julia.reppel/videos",
+      "https://www.youtube.com/results?search_query=squat",
+      "https://example.com/watch?v=JATx1R9lCMo",
+      "https://www.youtube.com/watch?v=%22%3E%3Cscript%3E",
+      "not a link",
+    ]) {
+      expect(youtubeId(url), url).toBeNull();
+    }
   });
 });

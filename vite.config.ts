@@ -16,8 +16,8 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ["bass-moultapps-logo.jpg", "icons/apple-touch-icon.png", "icons/favicon-64.png"],
       manifest: {
-        name: "Training week",
-        short_name: "Training",
+        name: "Exercise Bot 4000",
+        short_name: "Exercise Bot",
         description: "A weekly training pick list: runs, strength and mobility.",
         lang: "en-GB",
         start_url: BASE,

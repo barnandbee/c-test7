@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Personal fitness "pick list" web app. Static site, no backend, single user. Hosted on GitHub Pages at `/c-test7/`.
+Exercise Bot 4000: a personal fitness "pick list" web app. Static site, no backend, single user. Hosted on GitHub Pages at `/c-test7/`.
 
 ## Stack
 - Vite + Preact + TypeScript (strict). No router library, no state library.
@@ -31,6 +31,8 @@ Personal fitness "pick list" web app. Static site, no backend, single user. Host
 - Runs carry a structured `workout` (steps and repeats, `src/lib/workout.ts`) and `coaching` notes. Show an activity with `ActivityDetails`, so the library and planned sessions stay the same. Paces in steps are zones, never fixed numbers.
 - Starting a plan writes real sessions for the whole block. A plan run's `activityId` is `<plan id>/<week>/<slot>`, resolved by `planActivity`; `session.plan` records where it came from and survives moves and swaps. Weekly targets come from `targetsForWeek(data, monday)`, never straight from Settings, and paces on a dated session from `pacesOn(data, date)` so goal pace is right.
 - `src/lib/intervals.ts` turns a run into Intervals.icu’s workout text, and `src/lib/intervals-client.ts` sends it straight from the browser (their API allows cross-origin requests). Digits in a step’s name would be read as a length or target, so names leave them out.
+- YouTube links (`youtubeId`) show as `VideoEmbed`: a still first, with the player loading only on tap.
+- The app was called "Training week" until January 2027. The storage keys, backup marker and file name, calendar ids and Intervals.icu ids still use `training-week`; changing them would lose people’s data or make duplicates.
 - Plan long runs are category `easy` with `long: true`. Both day layouts must give no spacing warnings; a test checks this.
 - Weekday runs must fit in 60 minutes; a test checks every library run except the long run.
 - On the Week tab, a session's circle marks it done or undoes it, and its name opens it. Don't make the name mark it done again.
@@ -48,7 +50,7 @@ Personal fitness "pick list" web app. Static site, no backend, single user. Host
 ## Offline (PWA)
 - `vite-plugin-pwa` in `vite.config.ts` generates the manifest and a Workbox service worker that precaches the whole build, fonts included.
 - `registerType: "prompt"`: a new version waits until the user taps Reload in `UpdateBanner`. Don't switch to auto-reload; it could drop a half-filled form.
-- Icons live in `public/icons/` and are made from the Bass Moultapps logo. The maskable icon keeps the logo inside the central 80%.
+- Icons live in `public/icons/` and are rendered from `logo.svg` (the robot). The maskable icon keeps the robot inside the central 80%. The Bass Moultapps peacock is the maker’s logo and appears only in About.
 - If you add a new kind of static file, check it's covered by `workbox.globPatterns`.
 
 ## Roadmap (agreed December 2026)

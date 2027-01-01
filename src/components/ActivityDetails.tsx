@@ -1,6 +1,7 @@
-import { exerciseVideoUrl } from "../lib/activities";
+import { exerciseVideoUrl, youtubeId } from "../lib/activities";
 import { paceLines, type Paces } from "../lib/paces";
 import type { Activity } from "../types";
+import { VideoEmbed } from "./VideoEmbed";
 import { WorkoutView } from "./WorkoutView";
 
 /** Everything about an activity: what to do, why, and how. Used in the library and on planned sessions. */
@@ -13,6 +14,8 @@ export function ActivityDetails({ activity: a, paces }: { activity: Activity; pa
       ))}
     </ol>
   );
+  const links = (a.links ?? []).map((l) => ({ ...l, video: youtubeId(l.url) }));
+  const pages = links.filter((l) => !l.video);
   return (
     <>
       {a.description && <p>{a.description}</p>}
@@ -64,9 +67,10 @@ export function ActivityDetails({ activity: a, paces }: { activity: Activity; pa
           </a>
         </div>
       ))}
-      {a.links && a.links.length > 0 && (
+      {links.map((l) => l.video && <VideoEmbed key={l.video} id={l.video} label={l.label} url={l.url} />)}
+      {pages.length > 0 && (
         <div class="links">
-          {a.links.map((l, i) => (
+          {pages.map((l, i) => (
             <a key={i} href={l.url} target="_blank" rel="noopener">
               {l.label}
             </a>

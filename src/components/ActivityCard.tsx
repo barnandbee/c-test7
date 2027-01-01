@@ -45,7 +45,8 @@ export function ActivityCard({ activity: a, favourite, paces, onToggleFavourite,
         </button>
       </div>
       <div class="body item-body" id={bodyId} hidden={!open}>
-        <ActivityDetails activity={a} paces={paces} />
+        {/* Only while open, so closing a card stops its video. */}
+        {open && <ActivityDetails activity={a} paces={paces} />}
         <div class="addrow">
           <span>Add to</span>
           {DAY_NAMES.map((d, i) => (

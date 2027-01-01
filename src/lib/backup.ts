@@ -27,7 +27,7 @@ export function parseBackup(text: string): ImportSummary {
     throw new Error("That file isn’t valid JSON.");
   }
   if (!raw || typeof raw !== "object" || (raw.app !== undefined && raw.app !== BACKUP_APP)) {
-    throw new Error("That file isn’t a Training week backup.");
+    throw new Error("That file isn’t an Exercise Bot 4000 backup.");
   }
   const { app: _app, exportedAt: _at, ...rest } = raw;
   const data = migrate(rest);

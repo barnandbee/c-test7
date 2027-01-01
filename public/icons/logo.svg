@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#1c2a3a"/>
+  <!-- Sunburst -->
+  <g transform="translate(256 290)">
+    <g fill="#2c5282">
+      <path d="M0 0-52-520H52Z"/>
+      <path d="M0 0-52-520H52Z" transform="rotate(45)"/><path d="M0 0-52-520H52Z" transform="rotate(90)"/><path d="M0 0-52-520H52Z" transform="rotate(135)"/><path d="M0 0-52-520H52Z" transform="rotate(180)"/><path d="M0 0-52-520H52Z" transform="rotate(225)"/><path d="M0 0-52-520H52Z" transform="rotate(270)"/><path d="M0 0-52-520H52Z" transform="rotate(315)"/>
+    </g>
+    <circle r="176" fill="#1f5f55"/>
+    <circle r="176" fill="none" stroke="#e3b04b" stroke-width="10"/>
+  </g>
+  <g stroke="#1c2433" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Arms, holding a barbell overhead -->
+    <path d="M168 400 118 300 132 132M344 400 394 300 380 132" fill="none" stroke-width="44"/>
+    <path d="M168 400 118 300 132 132M344 400 394 300 380 132" fill="none" stroke="#d6c49e" stroke-width="22"/>
+    <path d="M84 118H428" stroke-width="30"/>
+    <path d="M84 118H428" stroke="#f4e8cc" stroke-width="10"/>
+    <rect x="76" y="66" width="34" height="104" rx="10" fill="#a3361f"/><rect x="402" y="66" width="34" height="104" rx="10" fill="#a3361f"/>
+    <rect x="50" y="84" width="28" height="68" rx="9" fill="#e3b04b"/><rect x="434" y="84" width="28" height="68" rx="9" fill="#e3b04b"/>
+    <circle cx="132" cy="122" r="21" fill="#f4e8cc"/><circle cx="380" cy="122" r="21" fill="#f4e8cc"/>
+    <!-- Body -->
+    <path d="M160 388H352L334 462H178Z" fill="#a3361f"/>
+    <path d="M276 396 236 430H258L244 456 284 420H262Z" fill="#e3b04b" stroke-width="6"/>
+    <rect x="224" y="358" width="64" height="34" fill="#d6c49e"/>
+    <!-- Antenna -->
+    <path d="M256 196V166"/>
+    <circle cx="256" cy="158" r="16" fill="#e3b04b"/>
+    <!-- Head -->
+    <rect x="142" y="256" width="30" height="60" rx="10" fill="#e3b04b"/><rect x="340" y="256" width="30" height="60" rx="10" fill="#e3b04b"/>
+    <rect x="162" y="194" width="188" height="170" rx="36" fill="#f4e8cc"/>
+    <!-- Sweatband -->
+    <path d="M162 222H350V254H162Z" fill="#a3361f"/>
+    <path d="M168 238H344" stroke="#e3b04b" stroke-width="7"/>
+    <!-- Face -->
+    <rect x="184" y="270" width="144" height="46" rx="23" fill="#1c2433"/>
+    <path d="M222 340Q256 356 290 340" fill="none"/>
+  </g>
+  <circle cx="220" cy="293" r="14" fill="#e3b04b"/><circle cx="292" cy="293" r="14" fill="#e3b04b"/>
+</svg>

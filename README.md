@@ -1,4 +1,4 @@
-# Training week
+# Exercise Bot 4000
 
 A personal weekly training pick list. Instead of fixed days, you complete a set number of sessions per category each week (easy runs, a spice run, strength, mobility and an optional bonus). Pick an activity from the library, add it to a day, and tap it to mark it done.
 
@@ -6,7 +6,7 @@ Made by Bass Moultapps.
 
 Live at **https://barnandbee.github.io/c-test7/**
 
-Everything runs in the browser. There is no server and no account, and your data stays on your device unless you choose to send a run to your watch. It can be installed on your phone's home screen and works offline.
+Everything runs in the browser. There is no server and no account, and your data stays on your device unless you choose to send a run to your watch. It can be installed on your phone's home screen and works offline, apart from the videos, which play from YouTube when you tap them.
 
 ## Install on your phone
 
@@ -93,6 +93,8 @@ coaching: { why: "…", feel: "…", fuel: "…" },   // fuel is optional
 - Run `npm run build` afterwards. TypeScript will point out typos in field names or categories.
 
 You can also make your own activities in the app (Library → New activity, or Duplicate on any activity). Those are stored with your data, not in this file.
+
+YouTube links to a single video are shown as a player on the activity, including on activities you create yourself. Other links stay as links.
 
 ## Training plans
 

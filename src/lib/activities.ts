@@ -105,3 +105,21 @@ export function duplicateActivity(source: Activity): CustomActivity {
 export function exerciseVideoUrl(name: string): string {
   return "https://www.youtube.com/results?search_query=" + encodeURIComponent(`${name} exercise beginner form`);
 }
+
+/** The video id in a YouTube link, or null if it isn't a link to one video. */
+export function youtubeId(url: string): string | null {
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return null;
+  }
+  const host = u.hostname.replace(/^(www|m|music)\./, "");
+  const [, first, second] = u.pathname.split("/");
+  let id: string | null | undefined = null;
+  if (host === "youtu.be") id = first;
+  else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+    id = first === "watch" ? u.searchParams.get("v") : ["embed", "shorts", "live"].includes(first) ? second : null;
+  }
+  return id && /^[\w-]{11}$/.test(id) ? id : null;
+}

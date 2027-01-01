@@ -107,7 +107,12 @@ export function App() {
       <header class="band">
         <div class="wrap top">
           <div>
-            <h1>Training week</h1>
+            <div class="brand">
+              <img src={`${import.meta.env.BASE_URL}icons/logo.svg`} alt="" width={60} height={60} />
+              <h1>
+                Exercise Bot <span class="brand-number">4000</span>
+              </h1>
+            </div>
             <p class="sub">{SUBTITLES[route]}</p>
           </div>
           {showWeekNav && (
