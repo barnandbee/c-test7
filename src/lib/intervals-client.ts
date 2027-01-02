@@ -9,7 +9,7 @@ const BASE = "https://intervals.icu/api/v1/athlete/0";
 
 export interface IntervalsLink {
   apiKey: string;
-  /** Calendar event id for each session sent, so sending again updates it. */
+  /** Calendar event id for each session sent, so sending again replaces it. */
   sent: Record<string, number>;
 }
 
@@ -61,6 +61,7 @@ async function call(apiKey: string, method: string, path: string, body: unknown,
     throw new IntervalsError("Intervals.icu didn’t accept the API key. Copy it again from Developer Settings there.", res.status);
   }
   if (!res.ok) throw new IntervalsError(`Intervals.icu couldn’t do that (error ${res.status}). Try again later.`, res.status);
+  if (method === "DELETE") return null;
   try {
     return await res.json();
   } catch {
@@ -77,19 +78,22 @@ export async function checkLink(apiKey: string, doFetch: Fetch = (...a) => fetch
   }
   const run = (athlete.sportSettings ?? []).find((s: any) => s?.types?.includes("Run"));
   if (!run?.threshold_pace) {
-    problems.push("No threshold pace is set for running in Intervals.icu. Without it, paces may not show on your watch.");
+    problems.push("No threshold pace is set for running in Intervals.icu. Without it, your watch won’t show paces. Set one, then send the run again.");
   }
   return problems;
 }
 
-/** Put a run on the calendar, or update it if it was sent before. Returns its event id. */
+/**
+ * Put a run on the calendar and return its event id. One sent before is deleted
+ * and made again, because Garmin doesn't always pick up a change to an existing
+ * entry. If this fails halfway, sending again with the same id finishes the job.
+ */
 export async function sendEvent(apiKey: string, event: IntervalsEvent, eventId?: number, doFetch: Fetch = (...a) => fetch(...a)): Promise<number> {
   if (eventId !== undefined) {
     try {
-      await call(apiKey, "PUT", `/events/${eventId}`, event, doFetch);
-      return eventId;
+      await call(apiKey, "DELETE", `/events/${eventId}`, undefined, doFetch);
     } catch (e) {
-      // Deleted over there since: send it as new.
+      // Already gone is fine.
       if (!(e instanceof IntervalsError && e.status === 404)) throw e;
     }
   }

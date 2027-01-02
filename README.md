@@ -150,7 +150,7 @@ A planned run can be sent to a Garmin watch through [Intervals.icu](https://inte
 2. Generate an API key under **Developer Settings** and paste it into **Settings → Garmin watch** in the app.
 3. Open a planned run on the Week tab and choose **Send to watch**.
 
-Intervals.icu passes runs on to Garmin Connect about a week ahead. If you change a run after sending it, send it again and the same calendar entry is updated. Moving or removing a run in the app doesn't change the copy already sent.
+Intervals.icu passes runs on to Garmin Connect about a week ahead. If you change a run after sending it, send it again and the calendar entry is replaced. Garmin Connect shows the steps only as notes, but the watch runs them as steps. Moving or removing a run in the app doesn't change the copy already sent.
 
 The key is stored only in your browser and is left out of backups.
 

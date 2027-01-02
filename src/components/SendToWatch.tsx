@@ -57,7 +57,7 @@ export function SendToWatch({ session, activity, paces, onClose }: Props) {
       </button>
       <p class="muted small" role="status">
         {justSent
-          ? "Sent to Intervals.icu. It reaches Garmin Connect when the run is within about a week, then your watch at its next sync."
+          ? "Sent to Intervals.icu. It reaches Garmin Connect when the run is within about a week, then your watch at its next sync. Garmin Connect lists the steps as notes, and the watch runs them as steps."
           : before !== undefined
             ? "Already sent. Send it again if you’ve changed it."
             : paces

@@ -72,10 +72,10 @@ describe("sendEvent", () => {
     expect(f.calls[0]).toMatchObject({ method: "POST", body: event });
   });
 
-  it("updates one sent before", async () => {
-    const f = fakeFetch([200, { id: 5 }]);
-    expect(await sendEvent("k", event, 5, f.doFetch)).toBe(5);
-    expect(f.calls.map((c) => c.method)).toEqual(["PUT"]);
+  it("replaces one sent before", async () => {
+    const f = fakeFetch([200, {}], [200, { id: 9 }]);
+    expect(await sendEvent("k", event, 5, f.doFetch)).toBe(9);
+    expect(f.calls.map((c) => c.method)).toEqual(["DELETE", "POST"]);
     expect(f.calls[0].url).toMatch(/\/events\/5$/);
   });
 
@@ -84,7 +84,7 @@ describe("sendEvent", () => {
     expect(await sendEvent("k", event, 5, f.doFetch)).toBe(9);
   });
 
-  it("doesn’t make a copy when an update fails for another reason", async () => {
+  it("doesn’t make a copy when the old one can’t be deleted", async () => {
     const f = fakeFetch([500, {}]);
     await expect(sendEvent("k", event, 5, f.doFetch)).rejects.toThrow("error 500");
     expect(f.calls).toHaveLength(1);
